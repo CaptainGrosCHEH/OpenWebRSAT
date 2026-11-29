@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: ldap, mbstring, xml, openssl
+          coverage: none
+      - name: Syntaxe PHP
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  shell-js:
+    name: Scripts shell et JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntaxe bash
+        run: bash -n install.sh system/openwebrsat-maint tools/*.sh
+      - name: ShellCheck (informatif)
+        continue-on-error: true
+        run: shellcheck -S warning install.sh system/openwebrsat-maint tools/*.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntaxe JavaScript
+        run: for f in public/assets/*.js; do node --check "$f"; done

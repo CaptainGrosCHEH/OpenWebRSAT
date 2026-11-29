@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenWebRSAT - maintenance planifiée (sauvegarde, contrôles)
+After=samba-ad-dc.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/openwebrsat-maint auto
+Nice=10
+IOSchedulingClass=idle
+# Durcissement : le service tourne en root mais n'a besoin ni de /home, ni d'écrire dans /usr ou /etc
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0027
+TimeoutStartSec=2h

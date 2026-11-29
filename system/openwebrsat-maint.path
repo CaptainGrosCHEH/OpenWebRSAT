@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenWebRSAT - surveille les demandes de maintenance
+
+[Path]
+PathExists=/var/lib/openwebrsat/maint.request
+Unit=openwebrsat-maint-request.service
+
+[Install]
+WantedBy=multi-user.target

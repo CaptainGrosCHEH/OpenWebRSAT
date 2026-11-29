@@ -1,0 +1,17 @@
+# Fichiers locaux / générés
+*.bak
+*.bak.*
+*.orig
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Archives de livraison
+*.tar.gz
+*.zip
+# Données de travail éventuellement copiées pour des tests
+/work/
+/tests/work/
+/tests/store.json
